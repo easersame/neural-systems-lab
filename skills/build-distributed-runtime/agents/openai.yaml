@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Distributed Runtime"
+  short_description: "Plan C++/Julia distributed NN runtimes"
+  default_prompt: "Use $build-distributed-runtime to design the next distributed runtime milestone."

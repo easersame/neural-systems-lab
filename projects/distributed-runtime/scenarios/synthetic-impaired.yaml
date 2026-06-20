@@ -1,0 +1,15 @@
+schema_version: 1
+name: synthetic-impaired
+seed: 130363
+workers: 4
+task_timeout_ms: 30000
+workload:
+  source: synthetic
+  rows: 96
+  inner: 96
+  cols: 96
+network:
+  delay_ms: 35
+  jitter_ms: 5
+  loss_percent: 0.1
+  rate_mbit: 20

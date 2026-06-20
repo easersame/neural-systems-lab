@@ -1,0 +1,9 @@
+schema_version: 1
+name: invalid-no-workers
+seed: 1
+task_timeout_ms: 1000
+workload:
+  source: synthetic
+  rows: 4
+  inner: 4
+  cols: 4

@@ -1,0 +1,16 @@
+schema_version: 1
+name: iris-row-sharded
+seed: 20260619
+workers: 3
+task_timeout_ms: 10000
+workload:
+  source: iris_fixture
+  fixture: fixtures/iris-row-sharded-fixture.yaml
+  rows: 30
+  inner: 4
+  cols: 3
+network:
+  delay_ms: 0
+  jitter_ms: 0
+  loss_percent: 0
+  rate_mbit: 0

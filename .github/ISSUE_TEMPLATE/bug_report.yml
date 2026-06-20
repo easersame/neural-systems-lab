@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in the runtime, CLI, or control plane.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include secrets, private URLs, or production logs."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: "1. Run ...\n2. Observe ..."
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Windows x64 or Ubuntu 24.04 x64
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: drt doctor output
+      description: Paste the non-sensitive output of `drt doctor --json`.
+      render: json

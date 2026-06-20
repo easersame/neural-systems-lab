@@ -1,0 +1,53 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local:
+    name: ${{ matrix.name }} local verification
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+            shell: pwsh
+            setup: .\drt.cmd setup
+            doctor: .\drt.cmd doctor --json
+            test: .\drt.cmd test
+          - name: Ubuntu 24.04 x64
+            runner: ubuntu-24.04
+            shell: bash
+            setup: sh ./drt setup
+            doctor: sh ./drt doctor --json
+            test: sh ./drt test
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Bootstrap workspace
+        shell: ${{ matrix.shell }}
+        run: ${{ matrix.setup }}
+      - name: Check readiness
+        shell: ${{ matrix.shell }}
+        run: ${{ matrix.doctor }}
+      - name: Run local runtime suite
+        shell: ${{ matrix.shell }}
+        run: ${{ matrix.test }}
+      - name: Run dashboard frontend tests
+        shell: ${{ matrix.shell }}
+        working-directory: projects/distributed-runtime/control_plane/frontend
+        run: npm run test

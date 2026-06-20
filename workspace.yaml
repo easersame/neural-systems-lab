@@ -1,0 +1,53 @@
+workspace:
+  name: Neural Systems Co-Design Lab
+  mission: Build agent-guided C++ and Julia systems for the Neural Systems Co-Design Lab, starting with distributed runtime infrastructure.
+  default_loop:
+    - clarify-goal
+    - assign-agents
+    - select-skills
+    - implement-small-slice
+    - verify
+    - record-learning
+
+sources_of_truth:
+  julia:
+    repository: JuliaLang/julia
+    url: https://github.com/JuliaLang/julia
+    default_branch: master
+    reference: references/julia-source-of-truth.md
+    scope:
+      - Julia language and runtime behavior
+      - Julia standard-library, package, and test-runner assumptions
+      - Julia version and toolchain compatibility decisions
+
+active_goals:
+  - id: goal-0001
+    title: Distributed neural-network system
+    status: row-sharded-baseline
+    goal_file: goals/goal-0001-distributed-neural-network.md
+    workflow: workflows/develop-distributed-nn-system.md
+    projects:
+      - projects/distributed-runtime
+      - projects/neural-network
+    skills:
+      - skills/build-distributed-runtime
+      - skills/build-neural-network
+  - id: goal-0002
+    title: Operational web control plane
+    status: operational-control-plane-beta
+    goal_file: goals/goal-0002-cli-web-dashboard.md
+    workflow: workflows/develop-runtime-ux.md
+    projects:
+      - projects/distributed-runtime
+      - projects/neural-network
+    skills:
+      - skills/build-distributed-runtime
+      - skills/build-neural-network
+
+agent_roster:
+  orchestrator: agents/orchestrator.md
+  system_architect: agents/system-architect.md
+  cpp_runtime_engineer: agents/cpp-runtime-engineer.md
+  julia_ml_engineer: agents/julia-ml-engineer.md
+  neural_network_researcher: agents/neural-network-researcher.md
+  verification_engineer: agents/verification-engineer.md

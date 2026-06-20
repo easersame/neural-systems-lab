@@ -1,0 +1,22 @@
+[Unit]
+Description=Neural Systems Co-Design Lab Control Plane
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=drt
+Group=drt
+WorkingDirectory=/opt/drt
+EnvironmentFile=/etc/drt-control-plane.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/drt/.venv/bin/python /opt/drt/scripts/control_plane_server.py --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/drt/.tools /opt/drt/projects/distributed-runtime/scenarios/custom
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+schema_version: 1
+source: Julia NeuralWorkspace.matrix_mul
+left: iris-left.csv
+right: iris-right.csv
+expected: iris-expected.csv

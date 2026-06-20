@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear Algebra Package Verification Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5d6b76;
+      --line: #cfd8df;
+      --paper: #ffffff;
+      --panel: #f4f7f9;
+      --accent: #0f766e;
+      --accent-dark: #0b4f4a;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.15;
+    }
+    h2 {
+      margin-top: 32px;
+      font-size: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    p {
+      margin: 8px 0 14px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .metric strong {
+      display: block;
+      color: var(--accent-dark);
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--panel);
+      color: var(--accent-dark);
+    }
+    code {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.95em;
+    }
+    ul {
+      padding-left: 22px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Linear Algebra Package Verification Report</h1>
+  <p class="meta">Generated: 2026-06-20 19:45:30 | Julia 1.12.6 | Source of truth: JuliaLang/julia default branch master</p>
+
+  <section>
+    <h2>Problem</h2>
+    <p>The package implements basic linear algebra from scratch and uses it to solve a real regression problem: predict Iris petal length from sepal length, sepal width, and petal width. The data is a 30-row balanced subset of Fisher Iris measurements stored in <code>projects/neural-network/julia/data/iris_regression.csv</code>.</p>
+    <p>The solved system is an ordinary least-squares fit. The scratch package computes <code>X'X</code>, <code>X'y</code>, and solves the normal equations using its own LU decomposition with partial pivoting.</p>
+  </section>
+
+  <section>
+    <h2>Result Summary</h2>
+    <div class="summary">
+      <div class="metric"><strong>30</strong><span>real rows tested</span></div>
+      <div class="metric"><strong>4</strong><span>regression coefficients including bias</span></div>
+      <div class="metric"><strong>0.1893 cm</strong><span>scratch RMSE</span></div>
+      <div class="metric"><strong>0.0000000000</strong><span>max coefficient delta vs Julia</span></div>
+    </div>
+    <p>The scratch solver matches Julia's standard least-squares coefficients to floating-point tolerance. The reference RMSE from Julia's solver is 0.1893 cm.</p>
+  </section>
+
+  <section>
+    <h2>Coefficients</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Scratch package</th><th>Julia reference</th><th>Absolute delta</th></tr></thead>
+      <tbody>
+<tr><td>bias</td><td>0.209519</td><td>0.209519</td><td>0.0000000000</td></tr>
+<tr><td>sepal_length_cm</td><td>0.678381</td><td>0.678381</td><td>0.0000000000</td></tr>
+<tr><td>sepal_width_cm</td><td>-0.723388</td><td>-0.723388</td><td>0.0000000000</td></tr>
+<tr><td>petal_width_cm</td><td>1.556792</td><td>1.556792</td><td>0.0000000000</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Prediction Sample</h2>
+    <table>
+      <thead><tr><th>Row</th><th>Species</th><th>Actual petal length</th><th>Predicted petal length</th><th>Absolute error</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td>setosa</td><td>1.400</td><td>1.449</td><td>0.049</td></tr>
+<tr><td>2</td><td>setosa</td><td>1.400</td><td>1.675</td><td>0.275</td></tr>
+<tr><td>3</td><td>setosa</td><td>1.300</td><td>1.394</td><td>0.094</td></tr>
+<tr><td>4</td><td>setosa</td><td>1.500</td><td>1.399</td><td>0.101</td></tr>
+<tr><td>5</td><td>setosa</td><td>1.400</td><td>1.309</td><td>0.091</td></tr>
+<tr><td>6</td><td>setosa</td><td>1.700</td><td>1.674</td><td>0.026</td></tr>
+<tr><td>7</td><td>setosa</td><td>1.400</td><td>1.338</td><td>0.062</td></tr>
+<tr><td>8</td><td>setosa</td><td>1.500</td><td>1.453</td><td>0.047</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Performance</h2>
+    <p>Benchmarks use repeated local runs on the same real-data regression matrix. They are smoke-level measurements intended to catch major regressions, not final performance benchmarks for large distributed workloads. The trimmed mean drops the slowest and fastest 5% of samples to reduce JIT and scheduler outlier noise.</p>
+    <table>
+      <thead><tr><th>Operation</th><th>Repetitions</th><th>Min ms</th><th>Median ms</th><th>Trimmed mean ms</th><th>P95 ms</th></tr></thead>
+      <tbody>
+<tr><td>Scratch least-squares fit</td><td>2000</td><td>0.0007</td><td>0.0008</td><td>0.0009</td><td>0.0012</td></tr>
+<tr><td>Julia LinearAlgebra least-squares fit</td><td>2000</td><td>0.0017</td><td>0.0040</td><td>0.0042</td><td>0.0059</td></tr>
+<tr><td>Scratch X'X matrix multiply</td><td>2000</td><td>0.0005</td><td>0.0006</td><td>0.0006</td><td>0.0007</td></tr>
+<tr><td>Julia LinearAlgebra X'X matrix multiply</td><td>2000</td><td>0.0003</td><td>0.0003</td><td>0.0003</td><td>0.0005</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Verified Operations</h2>
+    <ul>
+      <li>Vector add, subtract, scaling, dot product, and L2 norm.</li>
+      <li>Matrix add, subtract, scaling, transpose, matrix-vector multiply, and matrix-matrix multiply.</li>
+      <li>Identity matrix, LU decomposition with partial pivoting, linear solve, determinant, and inverse.</li>
+      <li>Least-squares regression, prediction, RMSE, MAE, and max absolute error.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

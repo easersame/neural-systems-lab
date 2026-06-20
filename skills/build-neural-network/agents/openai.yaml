@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Neural Network"
+  short_description: "Design, train, and verify large NNs"
+  default_prompt: "Use $build-neural-network to plan the next neural-network experiment."

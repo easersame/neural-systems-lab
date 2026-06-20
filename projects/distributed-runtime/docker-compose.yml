@@ -1,0 +1,26 @@
+services:
+  coordinator:
+    image: drt-runtime:local
+    build:
+      context: ../..
+      dockerfile: projects/distributed-runtime/Dockerfile
+    environment:
+      RUNTIME_ROLE: coordinator
+      RUNTIME_SCENARIO: ${RUNTIME_SCENARIO:-/runtime/scenarios/synthetic-smoke.yaml}
+      RUNTIME_REPORT: ${RUNTIME_REPORT:-/reports/runtime-report.json}
+      RUNTIME_EVENT_LOG: ${RUNTIME_EVENT_LOG:-}
+      RUNTIME_PORT: "50051"
+    volumes:
+      - ${RUNTIME_HOST_REPORT_DIR:-./reports}:/reports
+
+  worker:
+    image: drt-runtime:local
+    depends_on:
+      - coordinator
+    cap_add:
+      - NET_ADMIN
+    environment:
+      RUNTIME_ROLE: worker
+      RUNTIME_SCENARIO: ${RUNTIME_SCENARIO:-/runtime/scenarios/synthetic-smoke.yaml}
+      RUNTIME_COORDINATOR_HOST: coordinator
+      RUNTIME_PORT: "50051"
