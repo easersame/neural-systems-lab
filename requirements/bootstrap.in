@@ -1,4 +1,4 @@
-cmake==4.3.2
+cmake==4.3.4
 ninja==1.13.0
 PyYAML==6.0.3
 ziglang==0.16.0
